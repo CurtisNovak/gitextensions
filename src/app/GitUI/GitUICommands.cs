@@ -1224,7 +1224,7 @@ public sealed class GitUICommands : IGitUICommands
     {
         bool Action()
         {
-            return FormProcess.ShowDialog(owner, this, arguments: Commands.SubmoduleUpdate(submoduleLocalPath), Module.WorkingDir, input: null, useDialogSettings: true);
+            return FormProcess.ShowDialogCenteredOnOwnerScreen(owner, this, arguments: Commands.SubmoduleUpdate(submoduleLocalPath), Module.WorkingDir, input: null, useDialogSettings: true);
         }
 
         return DoActionOnRepo(owner, Action, postEvent: PostUpdateSubmodules);
@@ -1235,7 +1235,7 @@ public sealed class GitUICommands : IGitUICommands
         bool Action()
         {
             // Execute the submodule update comment from the submodule's parent directory
-            return FormProcess.ShowDialog(owner, this, arguments: Commands.SubmoduleUpdate(submoduleLocalPath), submoduleParentPath, null, true);
+            return FormProcess.ShowDialogCenteredOnOwnerScreen(owner, this, arguments: Commands.SubmoduleUpdate(submoduleLocalPath), submoduleParentPath, null, true);
         }
 
         return DoActionOnRepo(owner, Action, postEvent: PostUpdateSubmodules);

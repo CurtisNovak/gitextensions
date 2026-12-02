@@ -1638,7 +1638,7 @@ public sealed partial class FormBrowse : GitModuleForm, IBrowseRepo
         {
             string? submodule = toolStripMenuItem.Tag as string;
             Validates.NotNull(Module.SuperprojectModule);
-            FormProcess.ShowDialog(this, UICommands, arguments: Commands.SubmoduleUpdate(submodule), Module.SuperprojectModule.WorkingDir, input: null, useDialogSettings: true);
+            FormProcess.ShowDialogCenteredOnOwnerScreen(this, UICommands, arguments: Commands.SubmoduleUpdate(submodule), Module.SuperprojectModule.WorkingDir, input: null, useDialogSettings: true);
         }
 
         RefreshRevisions();

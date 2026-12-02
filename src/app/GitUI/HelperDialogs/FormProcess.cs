@@ -1,4 +1,4 @@
-using GitCommands;
+﻿using GitCommands;
 using GitExtensions.Extensibility;
 using GitExtensions.Extensibility.Git;
 using GitExtUtils;
@@ -79,6 +79,26 @@ public partial class FormProcess : FormStatus
         output = formProcess.GetOutputString();
 
         return !formProcess.ErrorOccurred();
+    }
+
+    internal static bool ShowDialogCenteredOnOwnerScreen(IWin32Window? owner, IGitUICommands commands, ArgumentString arguments, string workingDirectory, string? input, bool useDialogSettings)
+    {
+        DebugHelpers.Assert(owner is not null, "Progress window must be owned by another window! This is a bug, please correct and send a pull request with a fix.");
+
+        using FormProcess formProcess = new(commands, arguments, workingDirectory, input, useDialogSettings);
+        formProcess.Load += (_, _) => CenterOnWorkingArea(formProcess, owner is null ? Screen.FromPoint(Cursor.Position).WorkingArea : Screen.FromHandle(owner.Handle).WorkingArea);
+        formProcess.ShowDialog(owner);
+        return !formProcess.ErrorOccurred();
+    }
+
+    internal static void CenterOnWorkingArea(Form form, Rectangle workingArea)
+    {
+        form.WindowState = FormWindowState.Normal;
+        form.Size = new Size(Math.Min(form.Width, workingArea.Width), Math.Min(form.Height, workingArea.Height));
+        form.StartPosition = FormStartPosition.Manual;
+        form.Location = new Point(
+            workingArea.Left + ((workingArea.Width - form.Width) / 2),
+            workingArea.Top + ((workingArea.Height - form.Height) / 2));
     }
 
     public static string ReadDialog(IWin32Window? owner, IGitUICommands commands, ArgumentString arguments, string workingDirectory, string? input, bool useDialogSettings)

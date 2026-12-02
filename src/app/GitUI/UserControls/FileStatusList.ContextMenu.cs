@@ -1378,7 +1378,7 @@ partial class FileStatusList
     private void UpdateSubmodule_Click(object sender, EventArgs e)
     {
         string[] submodules = [.. SelectedItems.Where(it => it.Item.IsSubmodule).Select(it => it.Item.Name).Distinct()];
-        FormProcess.ShowDialog(FindForm() as FormBrowse, UICommands, arguments: Commands.SubmoduleUpdate(submodules), Module.WorkingDir, input: null, useDialogSettings: true);
+        FormProcess.ShowDialogCenteredOnOwnerScreen(FindForm(), UICommands, arguments: Commands.SubmoduleUpdate(submodules), Module.WorkingDir, input: null, useDialogSettings: true);
         RequestRefresh();
     }
 }
